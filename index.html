@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MONSTER – Monitoring Sistem Elektronik</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar-root" aria-label="Navigasi utama"></div>
+
+  <div>
+    <div class="top"><h1 id="pgtitle">Dashboard</h1><button class="chip">👤 BID TIK POLDA DIY</button></div>
+    <main>
+
+      <!-- DASHBOARD -->
+      <section class="view" id="dashboard">
+        <p class="lbl">SATKER INDUK &amp; JAJARAN · POLDA</p>
+        <div class="head">
+          <div><h2>POLDA DIY</h2><p>Halo, BID TIK POLDA DIY. Ringkasan sistem elektronik satker induk beserta 33 satker jajaran.</p></div>
+          <button class="btn dark" data-go="form">⊕ Daftarkan Aplikasi</button>
+        </div>
+        <div class="note">🕒 <span>Data monitoring terakhir diperbarui <b>4 menit yang lalu</b> (03 Nov 2026, 02:56).</span></div>
+        <div class="card hero">
+          <div><span class="lbl">TOTAL APLIKASI</span><div class="big">3</div><span class="sub">Seluruh aplikasi terdaftar (tidak termasuk sampah)</span></div>
+          <div><span class="lbl">BERDASARKAN LOKASI SERVER</span>
+            <div class="split"><div><strong>1</strong><span class="sub">DC Polri · 33%</span></div><div><strong>2</strong><span class="sub">DC Non Polri · 67%</span></div></div>
+            <div class="bar"><i style="width:33%;background:var(--accent)"></i><i style="width:67%;background:var(--ink)"></i></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="card stat"><div class="t">Status Aplikasi <span class="ico g">⏻</span></div><strong>3 <small>total</small></strong>
+            <div class="bar" style="margin-top:12px"><i style="width:66%;background:var(--ok)"></i></div>
+            <ul><li><span>● Total Aktif</span><b>2</b></li><li><span>2 aktif · <span style="color:var(--bad)">0 suspended</span></span></li><li><span>● Total Non Aktif</span><b>1</b></li></ul></div>
+          <div class="card stat"><div class="t">Ketersediaan Website <span class="ico g">∿</span></div><strong>100 <small>% UP</small></strong>
+            <div class="bar" style="margin-top:12px"><i style="width:100%;background:var(--ok)"></i></div>
+            <ul><li><span><b style="color:var(--ok)">2 UP</b> · 0 DOWN · 0 belum dicek</span></li></ul></div>
+          <div class="card stat"><div class="t">Sertifikat SSL <span class="ico r">🛡</span></div><strong>1 <small>valid</small></strong>
+            <p style="margin:12px 0 6px"><span class="tag r">1 kedaluwarsa / tidak valid</span></p><span class="sub">2 publik · 0 intranet</span></div>
+          <div class="card stat"><div class="t">Cakupan Pendataan Jajaran <span class="ico y">⛓</span></div><strong>1 <small>/ 33 jajaran</small></strong>
+            <div class="bar" style="margin-top:12px"><i style="width:3%;background:var(--ok)"></i></div><span class="sub">32 jajaran belum mendaftarkan aplikasi</span></div>
+        </div>
+      </section>
+
+      <!-- APLIKASI -->
+      <section class="view" id="aplikasi">
+        <div class="crumb">Dashboard / <b>Aplikasi Satker</b></div>
+        <div class="head">
+          <div><h2>Direktori Aplikasi Satker</h2><p>Pendataan dan inventarisasi sistem elektronik satker, infrastruktur server, dan arsitektur teknologi.</p></div>
+          <div style="display:flex;gap:8px"><button class="btn" style="color:var(--ok);border-color:var(--ok)">⭳ Export ▾</button><button class="btn dark" data-go="form">+ Tambah Aplikasi Satker</button></div>
+        </div>
+        <div class="kpis" id="kpis">
+          <button class="kpi on" data-f="all"><div><span>TOTAL APLIKASI</span><strong>25</strong></div></button>
+          <button class="kpi ok" data-f="Aktif"><div><span>AKTIF</span><strong>2</strong></div></button>
+          <button class="kpi bad" data-f="Suspended"><div><span>SUSPENDED</span><strong>0</strong></div></button>
+          <button class="kpi" data-f="Non Aktif"><div><span>NON AKTIF</span><strong>1</strong></div></button>
+          <button class="kpi" data-f="Sampah"><div><span>SAMPAH</span><strong>22</strong></div></button>
+        </div>
+        <div class="filters">
+          <label>Pencarian<input id="q" placeholder="Cari nama aplikasi"></label>
+          <label>Satuan Kerja<select><option>Semua Satker…</option></select></label>
+          <label>Status<select id="st"><option value="all">Semua Status (25)</option><option>Aktif</option><option>Suspended</option><option>Non Aktif</option><option>Sampah</option></select></label>
+          <label>Bentuk Layanan<select><option>Semua Layanan</option><option>Layanan Internal</option><option>Layanan Eksternal</option><option>Operasional</option><option>Informatif / Berita</option></select></label>
+          <label>Lokasi DC<select><option>Semua Lokasi DC</option><option>DC Polri</option><option>DC Non Polri</option></select></label>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th>#</th><th>Aplikasi &amp; Satker</th><th>Platform</th><th>PIC (Internal &amp; Eksternal)</th><th>Status</th><th style="text-align:right">Aksi</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+
+      <!-- MONITORING -->
+      <section class="view" id="monitoring">
+        <div class="head">
+          <div><h2>Monitoring Website <span class="tag b" style="font-size:12px;vertical-align:middle">Status: 60 web/mnt</span> <span class="tag g" style="font-size:12px;vertical-align:middle">Visual: 2 web/2 mnt</span></h2>
+          <p>Pengecekan berkala otomatis HTTP Local, HTTP Public, SSL Certificate, dan tangkapan visual untuk seluruh website aktif.</p></div>
+          <div class="seg" id="seg"><button class="on" data-m="t">▦ Tabel</button><button data-m="k">⊞ Kartu Visual</button></div>
+        </div>
+        <div class="kpis" style="grid-template-columns:repeat(5,1fr)">
+          <div class="kpi"><div><span>TOTAL AKTIF</span><strong>2</strong> <small class="sub" style="display:inline">Situs</small></div></div>
+          <div class="kpi ok"><div><span>NORMAL / UP ✔</span><strong>2</strong> <small class="sub" style="display:inline">2xx Respon</small></div></div>
+          <div class="kpi bad"><div><span>GANGGUAN / DOWN</span><strong>0</strong> <small class="sub" style="display:inline">4xx / 5xx / Timeout</small></div></div>
+          <div class="kpi warn"><div><span>SSL PERHATIAN</span><strong>0</strong> <small class="sub" style="display:inline">≤14 Hari / Invalid</small></div></div>
+          <div class="kpi info"><div><span>LOCAL ONLY 🔒</span><strong>0</strong> <small class="sub" style="display:inline">Khusus Intranet</small></div></div>
+        </div>
+        <div class="filters">
+          <label>Cari<input placeholder="Cari aplikasi, domain, satker"></label>
+          <label>Satker<select><option>Semua Satker…</option></select></label>
+          <label>Local<select><option>Local: Semua</option><option>Local: 2xx (Hijau)</option><option>Local: 4xx/5xx (Merah)</option><option>Local: N/A (Tanpa IP)</option></select></label>
+          <label>Public<select><option>Public: Semua</option><option>Public: 2xx (Hijau)</option><option>Public: 4xx/5xx (Merah)</option><option>Public: Local Only</option></select></label>
+          <label>SSL<select><option>SSL: Semua</option><option>Valid</option><option>Perhatian</option><option>Invalid</option></select></label>
+        </div>
+        <div class="tw" id="tbl"><table>
+          <thead><tr><th>Visual</th><th>Aplikasi &amp; Satker</th><th>HTTP Local</th><th>HTTP Public</th><th>Sertifikat SSL</th><th>Cek Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <tr><td><div class="thumb"></div><span class="sub">📷 8 jam yang lalu</span></td><td><span class="app-n">website</span><span class="sub">POLDA DIY</span><span class="mono">tribratanewsbantul.id ↗</span></td>
+              <td><span class="tag r">⊗ Timeout / Down</span></td><td><span class="tag g">✔ 200 OK (205ms)</span><span class="sub">☁ Cloudflare</span></td><td><span class="tag g">Valid (50h)</span><span class="sub">Let’s Encrypt</span></td><td>29 detik yang lalu<span class="sub">HTTP &amp; SSL</span></td><td><button class="btn sm">⟳</button> <button class="btn sm">📷</button></td></tr>
+            <tr><td><div class="thumb"></div><span class="sub">📷 4 jam yang lalu</span></td><td><span class="app-n">WEB POLDA DIY</span><span class="sub">POLDA DIY</span><span class="mono">jogja.polri.go.id ↗</span><span class="tag n mono">LAN: 10.200.201.63</span></td>
+              <td><span class="tag g">✔ 200 OK (28ms)</span></td><td><span class="tag g">✔ 200 OK (262ms)</span><span class="sub">☁ Cloudflare</span></td><td><span class="tag g">Valid (64h)</span><span class="sub">Sectigo Limited</span></td><td>5 menit yang lalu<span class="sub">HTTP &amp; SSL</span></td><td><button class="btn sm">⟳</button> <button class="btn sm">📷</button></td></tr>
+          </tbody></table></div>
+        <div class="grid-c" id="cards">
+          <div class="card vcard"><div class="thumb"><span class="tag">200 OK</span></div><div><span class="app-n">website</span><span class="sub">POLDA DIY</span><span class="mono">tribratanewsbantul.id</span>
+            <dl><dt>HTTP Local</dt><dd>N/A</dd><dt>HTTP Public</dt><dd><span class="tag g">200 OK</span> <span class="tag y">CF</span></dd><dt>SSL</dt><dd><span class="tag g">Valid (50h)</span></dd></dl></div></div>
+          <div class="card vcard"><div class="thumb"><span class="tag">200 OK</span></div><div><span class="app-n">WEB POLDA DIY</span><span class="sub">POLDA DIY</span><span class="mono">jogja.polri.go.id</span>
+            <dl><dt>HTTP Local</dt><dd><span class="tag g">200 OK</span></dd><dt>HTTP Public</dt><dd><span class="tag g">200 OK</span> <span class="tag y">CF</span></dd><dt>SSL</dt><dd><span class="tag g">Valid (64h)</span></dd></dl></div></div>
+        </div>
+      </section>
+
+      <!-- FORM -->
+      <section class="view" id="form">
+        <div class="crumb">Aplikasi Satker / <b>Formulir Baru</b></div>
+        <div class="head">
+          <div><h2>Formulir Pendaftaran Aplikasi Satker</h2><p>Dokumentasikan identitas, kontak PIC, infrastruktur, dan tumpukan teknologi aplikasi.</p></div>
+          <div style="display:flex;gap:8px;align-items:center"><span class="tag b">● Baru</span><button class="btn" data-go="aplikasi">‹ Kembali</button></div>
+        </div>
+        <div class="formgrid">
+          <div>
+            <div class="card sec" id="s1"><header><h3>Identitas &amp; Satuan Kerja</h3><p>Informasi dasar aplikasi, satker pengelola, legalitas pengajuan, dan sumber anggaran.</p></header>
+              <div class="body">
+                <label class="fld">Nama Aplikasi *<input data-p placeholder="Contoh: Sistem Informasi Personel"></label>
+                <label class="fld">Satuan Kerja (Satker) *<select><option>POLDA DIY</option></select></label>
+                <div class="fld full">Platform Aplikasi (boleh lebih dari satu)<div class="pills"><button type="button">Web Application</button><button type="button">Android</button><button type="button">iOS</button><button type="button">Desktop</button></div></div>
+                <label class="fld">Bentuk Layanan<select><option>Informatif / Berita</option><option>Layanan Internal</option><option>Layanan Eksternal</option><option>Operasional</option></select></label>
+                <label class="fld">Tanggal Pengajuan<input type="date"></label>
+                <label class="fld">Sumber Anggaran<select><option></option><option>APBN</option><option>SWADAYA</option></select></label>
+                <label class="fld">Tahun Anggaran<input data-p value="2024"></label>
+                <label class="fld full">Fungsi Utama Aplikasi<textarea data-p rows="3"></textarea></label>
+              </div></div>
+            <div class="card sec" id="s2"><header><h3>Kontak Penanggung Jawab</h3><p>Kontak koordinator dari satuan kerja (internal) dan pengembang atau vendor (eksternal).</p></header>
+              <div class="body">
+                <label class="fld">Nama PIC Internal *<input data-p></label><label class="fld">Nama PIC Eksternal<input placeholder="Contoh: Budi Santoso (PT Solusi Teknologi)"></label>
+                <label class="fld">No. HP / WhatsApp *<input data-p></label><label class="fld">No. HP / WhatsApp<input placeholder="Contoh: 081987654321"></label>
+              </div></div>
+            <div class="card sec" id="s3"><header><h3>Server &amp; Jaringan</h3><p>Lokasi data center, domain, konfigurasi IP publik dan lokal, serta ketahanan backup.</p></header>
+              <div class="body">
+                <div class="fld">Lokasi Server<div class="pills"><button type="button" class="on">◉ DC Polri</button><button type="button">○ DC Non Polri</button></div></div>
+                <label class="fld">Jenis Server<select><option>cPanel / Shared Hosting</option></select></label>
+                <label class="fld">Domain Utama *<input data-p placeholder="contoh.polri.go.id"></label>
+                <label class="fld">IP Address Publik Utama<input placeholder="120.29.231.16"></label>
+              </div></div>
+            <div class="savebar"><span>▭ Formulir baru</span><button class="btn dark">✔ Simpan Aplikasi</button></div>
+          </div>
+          <aside class="side-r">
+            <div class="card"><span class="lbl">PROGRES PENGISIAN</span><div class="prog"><i id="pbar"></i></div><span class="sub" id="ptxt">1 dari 22 kolom terisi</span></div>
+            <div class="card steps"><a href="#s1" class="on"><b>Identitas &amp; Satker</b>Platform, layanan, anggaran</a><a href="#s2"><b>Kontak PIC</b>Internal &amp; eksternal</a><a href="#s3"><b>Server &amp; Jaringan</b>DC, domain, IP, backup</a></div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
