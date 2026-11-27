@@ -37,9 +37,9 @@ begin
 
   select id into secret_id from vault.decrypted_secrets where name = 'monster_supabase_apikey' limit 1;
   if secret_id is null then
-    perform vault.create_secret('<SUPABASE_PUBLISHABLE_KEY>', 'monster_supabase_apikey');
+    perform vault.create_secret('sb_publishable_SmhHSP1TZVCTvgRlBk0KtQ_pZS4frYE', 'monster_supabase_apikey');
   else
-    perform vault.update_secret(secret_id, '<SUPABASE_PUBLISHABLE_KEY>');
+    perform vault.update_secret(secret_id, 'sb_publishable_SmhHSP1TZVCTvgRlBk0KtQ_pZS4frYE');
   end if;
 end
 $$;
