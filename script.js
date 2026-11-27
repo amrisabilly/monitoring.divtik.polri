@@ -424,14 +424,32 @@ function renderMonitoring() {
   }).join('');
 }
 
-async function runCheck(id, mode) {
+let checking = false;
+async function runCheck(id, mode, btn) {
+  if (checking) return toast('Pengecekan sedang berjalan, tunggu sebentar.', '');
+  checking = true;
+  const label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
   try {
-    await API.runCheck(id, mode);
-    toast('Pengecekan dijalankan.', 'ok');
+    const res = await API.runCheck(id, mode);
+    if (mode === 'screenshot') {
+      toast('Tangkapan layar diperbarui.', 'ok');
+    } else if (id && res && res.result) {
+      const r = res.result;
+      const http = r.http_public_status === 0 ? 'timeout / tidak merespons' : `HTTP ${r.http_public_status} (${r.http_public_ms}ms)`;
+      const ssl = r.ssl_valid === null ? 'SSL tidak diketahui' : r.ssl_valid ? `SSL valid${r.ssl_days != null ? ` (${r.ssl_days} hari)` : ''}` : 'SSL tidak valid';
+      toast(`${r.domain}: ${http}, ${ssl}.`, r.http_public_status >= 200 && r.http_public_status < 300 ? 'ok' : 'err');
+    } else if (res) {
+      const extra = (res.skipped ? `, ${res.skipped} dilewati (bukan host publik)` : '') + (res.remaining ? `, ${res.remaining} belum sempat dicek` : '');
+      toast(`Pengecekan selesai: ${res.checked} website dicek${extra}.`, 'ok');
+    }
     await loadAll();
   } catch (e) {
     console.error(e);
-    toast('Pengecekan belum tersedia: Edge Function "check-website" belum dipasang atau gagal dijalankan.', 'err');
+    toast(API.errorMessage(e), 'err');
+  } finally {
+    checking = false;
+    if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = label; }
   }
 }
 
@@ -670,9 +688,10 @@ function bindUi() {
   $('mSsl').addEventListener('change', (e) => { mf.ssl = e.target.value; renderMonitoring(); });
   $('mRows').addEventListener('click', (e) => {
     const c = e.target.closest('[data-check]'), s = e.target.closest('[data-shot]');
-    if (c) runCheck(c.dataset.check, 'check');
-    if (s) runCheck(s.dataset.shot, 'screenshot');
+    if (c) runCheck(c.dataset.check, 'check', c);
+    if (s) runCheck(s.dataset.shot, 'screenshot', s);
   });
+  $('btnCheckAll').addEventListener('click', (e) => runCheck(null, 'all', e.currentTarget));
   $('seg').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;

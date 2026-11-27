@@ -39,6 +39,21 @@
     return msg || 'Terjadi kesalahan.';
   }
 
+  /** Ubah error dari Edge Function menjadi pesan yang jelas. */
+  async function functionError(error) {
+    const res = error && error.context;
+    if (res && typeof res.status === 'number') {
+      if (res.status === 404) return new Error('Edge Function "check-website" belum di-deploy di Supabase.');
+      try {
+        const b = await res.json();
+        if (b && b.error) return new Error(b.error);
+      } catch (_) { /* body bukan JSON */ }
+      return new Error('Fungsi pengecekan mengembalikan error ' + res.status + '.');
+    }
+    // Gagal menghubungi fungsi: biasanya belum di-deploy (browser memblokir 404 tanpa header CORS) atau jaringan putus
+    return new Error('Tidak dapat menghubungi fungsi "check-website". Pastikan sudah di-deploy di Supabase dan koneksi internet normal.');
+  }
+
   const API = {
     errorMessage,
 
@@ -71,10 +86,17 @@
     async listMonitoring() {
       return unwrap(await client().from('monitoring').select('*')) || [];
     },
-    /** Minta server mengecek ulang satu aplikasi (butuh Edge Function "check-website"). */
+    /**
+     * Minta server mengecek website (Edge Function "check-website").
+     *  - runCheck(id, 'check')       cek satu aplikasi
+     *  - runCheck(id, 'screenshot')  perbarui tangkapan layar
+     *  - runCheck(null)              cek semua aplikasi Aktif
+     */
     async runCheck(aplikasiId, mode) {
-      const { error } = await client().functions.invoke('check-website', { body: { aplikasi_id: aplikasiId, mode } });
-      if (error) throw error;
+      const body = aplikasiId ? { aplikasi_id: aplikasiId, mode: mode || 'check' } : { mode: 'all' };
+      const { data, error } = await client().functions.invoke('check-website', { body });
+      if (error) throw await functionError(error);
+      return data;
     },
 
     /* ---------- Profil user yang sedang login ---------- */
