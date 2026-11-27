@@ -1,0 +1,51 @@
+/* Halaman login – memakai variabel warna dari style.css */
+.login-body{
+  min-height:100vh;
+  background:linear-gradient(160deg,var(--navy),#0a121c 70%);
+}
+.login-wrap{
+  min-height:100vh;
+  display:grid;place-items:center;
+  padding:24px;
+  max-width:none;margin:0;
+}
+.login-card{
+  width:100%;max-width:420px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:32px 28px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.login-brand{display:flex;gap:10px;align-items:center;margin-bottom:24px}
+.login-brand b{display:block;font-size:18px;letter-spacing:.3px}
+.login-brand small{color:var(--accent);font-size:12px}
+.login-card h1{font-size:22px;margin:0 0 4px;letter-spacing:-.3px;color:var(--text)}
+.login-sub{margin:0 0 20px;color:var(--muted)}
+
+#login-form{display:flex;flex-direction:column;gap:16px}
+
+.pw{position:relative;display:block}
+.pw input{width:100%;padding-right:44px}
+.pw-btn{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border:0;background:none;padding:6px 8px;border-radius:var(--r-sm);
+  color:var(--muted);
+}
+.pw-btn:hover{background:var(--surface2)}
+
+.login-submit{width:100%;padding:12px 16px;margin-top:4px}
+.login-submit[disabled]{opacity:.65;cursor:not-allowed}
+
+.login-alert{
+  margin-bottom:16px;padding:10px 14px;
+  border-radius:var(--r-md);
+  background:var(--bad-bg);color:var(--bad);
+  font-weight:600;font-size:13px;
+}
+.login-alert[hidden]{display:none}
+.login-alert.info{background:var(--info-bg);color:var(--info)}
+
+.login-foot{margin:20px 0 0;text-align:center;color:var(--muted);font-size:13px}
+
+.fld input[aria-invalid="true"]{border-color:var(--bad)}

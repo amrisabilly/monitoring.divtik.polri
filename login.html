@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masuk – MONSTER</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./login.css">
+</head>
+<body class="login-body">
+<main class="login-wrap">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="login-brand">
+      <div class="logo" aria-hidden="true">🛡️</div>
+      <div><b>MONSTER</b><small>Monitoring Sistem Elektronik</small></div>
+    </div>
+
+    <h1 id="login-title">Masuk ke akun Anda</h1>
+    <p class="login-sub">Gunakan akun satker yang telah didaftarkan oleh administrator.</p>
+
+    <div id="login-alert" class="login-alert" role="alert" hidden></div>
+
+    <form id="login-form" novalidate>
+      <label class="fld">Email
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="nama@polri.go.id" required>
+      </label>
+
+      <label class="fld">Kata Sandi
+        <span class="pw">
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+          <button type="button" id="toggle-pw" class="pw-btn" aria-label="Tampilkan kata sandi">👁</button>
+        </span>
+      </label>
+
+      <button type="submit" id="login-btn" class="btn dark login-submit">Masuk</button>
+    </form>
+
+    <p class="login-foot">Belum punya akun? Hubungi administrator BID TIK.</p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
+<script src="/auth.js"></script>
+<script src="/login.js"></script>
+</body>
+</html>
