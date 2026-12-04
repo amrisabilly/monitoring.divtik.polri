@@ -617,6 +617,28 @@ function closeMenus() { document.querySelectorAll('.menu.open').forEach((m) => m
 function bindUi() {
   addEventListener('hashchange', route);
 
+  const app = document.querySelector('.app');
+  const sidebarToggle = $('sidebarToggle');
+  const setSidebarOpen = (open) => {
+    app.classList.toggle('sidebar-open', open);
+    sidebarToggle.setAttribute('aria-expanded', String(open));
+    sidebarToggle.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+    document.body.classList.toggle('sidebar-locked', open);
+  };
+  sidebarToggle.addEventListener('click', () => setSidebarOpen(!app.classList.contains('sidebar-open')));
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.sidebar-backdrop') || e.target.closest('.nav a')) setSidebarOpen(false);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && app.classList.contains('sidebar-open')) {
+      setSidebarOpen(false);
+      sidebarToggle.focus();
+    }
+  });
+  addEventListener('resize', () => {
+    if (innerWidth > 800) setSidebarOpen(false);
+  });
+
   // Navigasi tombol [data-go]
   document.addEventListener('click', (e) => {
     const g = e.target.closest('[data-go]');

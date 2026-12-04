@@ -9,10 +9,11 @@
 </head>
 <body>
 <div class="app">
+  <button class="sidebar-backdrop" type="button" aria-label="Tutup navigasi"></button>
   <div id="sidebar-root" aria-label="Navigasi utama"></div>
 
   <div>
-    <div class="top"><h1 id="pgtitle">Dashboard</h1><div class="userbox"><button class="chip" id="userChip" type="button">👤 …</button><button class="btn sm" type="button" data-logout>Keluar</button></div></div>
+    <div class="top"><div class="top-title"><button class="btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Buka navigasi" aria-controls="sidebar-root" aria-expanded="false">☰</button><h1 id="pgtitle">Dashboard</h1></div><div class="userbox"><button class="chip" id="userChip" type="button">👤 …</button><button class="btn sm" type="button" data-logout>Keluar</button></div></div>
     <main>
       <div class="banner err" id="loadErr" hidden><span id="loadErrMsg"></span><button class="btn sm" type="button" id="btnRetry">Coba lagi</button></div>
 
@@ -79,7 +80,7 @@
           <p>Hasil pengecekan HTTP Public dan SSL Certificate untuk seluruh website aktif. HTTP Local dan tangkapan visual diisi dari sumber lain bila tersedia.</p></div>
           <div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap"><button class="btn" type="button" id="btnCheckAll">⟳ Cek Semua</button><div class="seg" id="seg"><button class="on" data-m="t">▦ Tabel</button><button data-m="k">⊞ Kartu Visual</button></div></div>
         </div>
-        <div class="kpis" style="grid-template-columns:repeat(5,1fr)">
+        <div class="kpis monitoring-kpis">
           <div class="kpi"><div><span>TOTAL AKTIF</span><strong id="mTotal">0</strong> <small class="sub" style="display:inline">Situs</small></div></div>
           <div class="kpi ok"><div><span>NORMAL / UP ✔</span><strong id="mUp">0</strong> <small class="sub" style="display:inline">2xx Respon</small></div></div>
           <div class="kpi bad"><div><span>GANGGUAN / DOWN</span><strong id="mDown">0</strong> <small class="sub" style="display:inline">4xx / 5xx / Timeout</small></div></div>
