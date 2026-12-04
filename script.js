@@ -277,14 +277,14 @@ function renderApps() {
       : `<li><button data-act="trash" data-id="${id}">🗑 Pindahkan ke Sampah</button></li>`;
     return `<tr>
   <td>${i + 1}</td>
-  <td><span class="app-n">${esc(a.nama)}</span><span class="sub">▣ ${esc(a.satker)}</span><span class="mono">🌐 ${esc(a.domain)}</span></td>
-  <td><div class="tags">${plats}</div></td>
-  <td><div class="pic">
+  <td data-label="Aplikasi &amp; Satker"><span class="app-n">${esc(a.nama)}</span><span class="sub">▣ ${esc(a.satker)}</span><span class="mono">🌐 ${esc(a.domain)}</span></td>
+  <td data-label="Platform"><div class="tags">${plats}</div></td>
+  <td data-label="PIC"><div class="pic">
     <span><span class="tag b">Internal</span> ${esc(a.pic_internal)} <span class="hp">${esc(a.hp_internal)}</span></span>
     <span><span class="tag n">Eksternal</span> ${a.pic_eksternal ? esc(a.pic_eksternal) + ' <span class="hp">' + esc(a.hp_eksternal || '') + '</span>' : '–'}</span>
   </div></td>
-  <td><span class="tag ${statusClass[a.status] || 'n'}">${esc(a.status)}</span></td>
-  <td style="text-align:right"><div class="menu"><button class="btn sm" type="button" aria-haspopup="true">⋮ Aksi ▾</button>
+  <td data-label="Status"><span class="tag ${statusClass[a.status] || 'n'}">${esc(a.status)}</span></td>
+  <td data-label="Aksi" style="text-align:right"><div class="menu"><button class="btn sm" type="button" aria-haspopup="true">⋮ Aksi ▾</button>
     <ul><li><button data-act="detail" data-id="${id}">👁 Lihat Detail</button></li>
     <li><button data-act="edit" data-id="${id}">✎ Edit Formulir</button></li>
     <li><button data-act="pdf" data-id="${id}">⭳ Export PDF</button></li>
@@ -403,13 +403,13 @@ function renderMonitoring() {
     : 'Memuat data…';
   $('mRows').innerHTML = list.length ? list.map(({ a, m }) => {
     const id = esc(a.id);
-    return `<tr><td>${thumbHtml(m)}</td>
-  <td><span class="app-n">${esc(a.nama)}</span><span class="sub">${esc(a.satker)}</span><a class="mono" href="https://${esc(a.domain)}" target="_blank" rel="noopener noreferrer">${esc(a.domain)} ↗</a>${a.ip_lokal ? `<span class="tag n mono">LAN: ${esc(a.ip_lokal)}</span>` : ''}</td>
-  <td>${httpTag(m && m.http_local_status, m && m.http_local_ms)}</td>
-  <td>${httpTag(m && m.http_public_status, m && m.http_public_ms)}${m && m.cdn ? `<span class="sub">☁ ${esc(m.cdn)}</span>` : ''}</td>
-  <td>${sslTag(m)}${m && m.ssl_issuer ? `<span class="sub">${esc(m.ssl_issuer)}</span>` : ''}</td>
-  <td>${m && m.checked_at ? esc(ago(m.checked_at)) + '<span class="sub">HTTP &amp; SSL</span>' : '<span class="sub">Belum dicek</span>'}</td>
-  <td><button class="btn sm" type="button" data-check="${id}" title="Cek ulang">⟳</button> <button class="btn sm" type="button" data-shot="${id}" title="Ambil tangkapan layar">📷</button></td></tr>`;
+    return `<tr><td data-label="Visual">${thumbHtml(m)}</td>
+  <td data-label="Aplikasi &amp; Satker"><span class="app-n">${esc(a.nama)}</span><span class="sub">${esc(a.satker)}</span><a class="mono" href="https://${esc(a.domain)}" target="_blank" rel="noopener noreferrer">${esc(a.domain)} ↗</a>${a.ip_lokal ? `<span class="tag n mono">LAN: ${esc(a.ip_lokal)}</span>` : ''}</td>
+  <td data-label="HTTP Local">${httpTag(m && m.http_local_status, m && m.http_local_ms)}</td>
+  <td data-label="HTTP Public">${httpTag(m && m.http_public_status, m && m.http_public_ms)}${m && m.cdn ? `<span class="sub">☁ ${esc(m.cdn)}</span>` : ''}</td>
+  <td data-label="Sertifikat SSL">${sslTag(m)}${m && m.ssl_issuer ? `<span class="sub">${esc(m.ssl_issuer)}</span>` : ''}</td>
+  <td data-label="Cek Status">${m && m.checked_at ? esc(ago(m.checked_at)) + '<span class="sub">HTTP &amp; SSL</span>' : '<span class="sub">Belum dicek</span>'}</td>
+  <td data-label="Aksi"><button class="btn sm" type="button" data-check="${id}" title="Cek ulang">⟳</button> <button class="btn sm" type="button" data-shot="${id}" title="Ambil tangkapan layar">📷</button></td></tr>`;
   }).join('') : `<tr><td colspan="7" class="empty">${empty}</td></tr>`;
 
   $('cards').innerHTML = list.map(({ a, m }) => {
